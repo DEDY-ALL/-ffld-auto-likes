@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FFLD Auto Likes Buy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0d0d0d, #1a0000, #330000);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+    }
+    .neon-red {
+      text-shadow: 0 0 5px #ff1a1a, 0 0 10px #ff3333, 0 0 20px #ff4d4d;
+      color: #ff4d4d;
+    }
+    .card {
+      background: rgba(20, 0, 0, 0.85);
+      border: 1px solid #ff1a1a;
+      box-shadow: 0 0 10px #ff1a1a, 0 0 20px #ff3333;
+      border-radius: 15px;
+      padding: 20px;
+      transition: transform 0.2s ease;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #ff1a1a, 0 0 40px #ff3333;
+    }
+    .btn {
+      background: linear-gradient(90deg, #ff1a1a, #990000);
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 0 5px #000;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: linear-gradient(90deg, #ff3333, #cc0000);
+      box-shadow: 0 0 15px #ff1a1a, 0 0 30px #ff3333;
+    }
+    /* Estilo do modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 50;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: #1a0000;
+      border: 1px solid #ff1a1a;
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 0 20px #ff1a1a, 0 0 40px #ff3333;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-6">
+
+  <h1 class="text-4xl neon-red font-bold mb-6 text-center">🔥 FFLD AUTO LIKES BUY 🔥</h1>
+  <p class="text-gray-300 text-center max-w-lg mb-8">
+    Compre seus <span class="text-red-400 font-bold">(semanas/meses)</span> de <span class="text-red-500 font-bold">auto-likes</span>.<br>
+    Você receberá likes no Free Fire automaticamente sem se preocupar.
+  </p>
+
+  <div class="grid md:grid-cols-2 gap-6 w-full max-w-4xl">
+
+    <!-- 1 Semana -->
+    <div class="card">
+      <h2 class="text-2xl neon-red mb-3">📅 1 Semana</h2>
+      <p>🛒 Estoque: <span class="text-red-400 font-bold">7</span></p>
+      <p>💵 Preço: <span class="text-green-400 font-bold">R$ 2,25</span></p>
+      <button class="btn mt-4 w-full" onclick="openModal('1 Semana - R$2,25')">Comprar Agora</button>
+    </div>
+
+    <!-- 2 Semanas -->
+    <div class="card">
+      <h2 class="text-2xl neon-red mb-3">📅 2 Semanas</h2>
+      <p>🛒 Estoque: <span class="text-red-400 font-bold">5</span></p>
+      <p>💵 Preço: <span class="text-green-400 font-bold">R$ 4,49</span></p>
+      <button class="btn mt-4 w-full" onclick="openModal('2 Semanas - R$4,49')">Comprar Agora</button>
+    </div>
+
+    <!-- 1 Mês -->
+    <div class="card">
+      <h2 class="text-2xl neon-red mb-3">📅 1 Mês</h2>
+      <p>🛒 Estoque: <span class="text-red-400 font-bold">6</span></p>
+      <p>💵 Preço: <span class="text-green-400 font-bold">R$ 6,99</span></p>
+      <button class="btn mt-4 w-full" onclick="openModal('1 Mês - R$6,99')">Comprar Agora</button>
+    </div>
+
+    <!-- 2 Meses -->
+    <div class="card">
+      <h2 class="text-2xl neon-red mb-3">📅 2 Meses</h2>
+      <p>🛒 Estoque: <span class="text-red-400 font-bold">4</span></p>
+      <p>💵 Preço: <span class="text-green-400 font-bold">R$ 13,99</span></p>
+      <button class="btn mt-4 w-full" onclick="openModal('2 Meses - R$13,99')">Comprar Agora</button>
+    </div>
+
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h2 class="text-xl neon-red font-bold mb-4">📌 Pedido Selecionado</h2>
+      <p id="produto" class="text-gray-300 mb-6"></p>
+      <a href="https://discord.gg/ERxWxGy6Au" target="_blank" class="btn w-full">👉 Finalizar no Discord</a>
+      <button class="btn mt-4 w-full" onclick="closeModal()">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Seção de Feedbacks -->
+  <section class="mt-16 w-full max-w-3xl text-center">
+    <div class="card">
+      <h2 class="text-3xl neon-red font-bold mb-4">💬 Feedbacks Reais</h2>
+      <p class="text-gray-300 mb-6">
+        Veja o que nossos clientes estão dizendo após comprar os auto-likes.
+      </p>
+      <a href="https://discord.com/channels/1380830350921437196/1415591124113952831" 
+         target="_blank" class="btn w-full">🔗 Ver Feedbacks no Discord</a>
+    </div>
+  </section>
+
+  <footer class="mt-10 text-gray-500 text-sm text-center">
+    © 2025 FFLD Auto Likes - Todos os direitos reservados
+  </footer>
+
+  <script>
+    function openModal(produto) {
+      document.getElementById('produto').innerText = produto;
+      document.getElementById('modal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
